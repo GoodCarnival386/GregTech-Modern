@@ -114,7 +114,7 @@ public class GTMuiWidgets {
     public static Flow createTitleBarWithEnd(Supplier<ItemStack> stackSupplier, int panelWidth, UITexture background,
                                              @Nullable Widget<?> end) {
         ItemStack stack = stackSupplier.get();
-        return createTitleBarWithEnd(new ItemDrawable(stack).asIcon(), stack.getHoverName(), panelWidth, background,
+        return createTitleBarWithEnd(new ItemDrawable(stack).asIcon(), stack.getHoverName().plainCopy(), panelWidth, background,
                 end);
     }
 
