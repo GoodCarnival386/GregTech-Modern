@@ -34,14 +34,13 @@
         "client.bloom.BufferBuilderAccessor",
         "client.bloom.LevelRendererAccessor",
         "client.bloom.LevelRendererMixin",
-        "client.bloom.LevelRendererMixin",
         "client.bloom.LightPipelineAwareModelBlockRendererMixin",
         "client.bloom.ModelBlockRendererMixin",
         "client.bloom.QuadLighterMixin",
         "client.bloom.SectionCompilerMixin",
         "dev.client.KeyboardHandlerMixin",
-        "jei.RecipesGuiAccessor",
         "jei.FluidTankRendererMixin",
+        "jei.RecipesGuiAccessor"
     ],
     "mixins": [
         "BlockBehaviourAccessor",
@@ -63,9 +62,9 @@
         "OreVeinifierMixin",
         "PotionBrewingAccessor",
         "PrimedTntAccessor",
+        "RangedAttributeAccessor",
         "RecipeManagerEarlyMixin",
         "RecipeManagerLateMixin",
-        "RangedAttributeAccessor",
         "ReloadableResourceManagerAccessor",
         "ReloadableServerResourcesMixin",
         "RepairItemRecipeMixin",
@@ -89,8 +88,8 @@
         "spoilage.AbstractContainerMenuMixin",
         "spoilage.ItemEntityMixin",
         "spoilage.ItemHandlerHelperMixin",
-        "spoilage.LevelMixin",
-        "spoilage.ModularContainerMenuMixin"
+        "spoilage.ModularContainerMenuMixin",
+        "spoilage.ServerLevelMixin"
     ],
     "injectors": {
         "defaultRequire": 1,

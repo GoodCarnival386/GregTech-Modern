@@ -46,7 +46,7 @@ public class SpoilageEventListeners {
     public static void levelTick(LevelTickEvent.Pre event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
 
-        BlockEntitySpoilTicker.get(level).tick();
+        BlockSpoilTicker.get(level).tick();
 
         for (Entity entity : level.getAllEntities()) {
             // process spoilage updates for all loaded entities
@@ -62,7 +62,7 @@ public class SpoilageEventListeners {
         }
         if (!(chunk.getLevel() instanceof ServerLevel level)) return;
 
-        BlockEntitySpoilTicker.get(level).chunkLoaded(chunk);
+        BlockSpoilTicker.get(level).chunkLoaded(chunk);
     }
 
     @SubscribeEvent
@@ -70,6 +70,6 @@ public class SpoilageEventListeners {
         if (!(event.getChunk() instanceof LevelChunk chunk)) return;
         if (!(chunk.getLevel() instanceof ServerLevel level)) return;
 
-        BlockEntitySpoilTicker.get(level).chunkUnloaded(chunk);
+        BlockSpoilTicker.get(level).chunkUnloaded(chunk);
     }
 }
