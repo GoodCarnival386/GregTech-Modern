@@ -59,8 +59,7 @@ public class BlockSpoilTicker {
         }
 
         this.level = sLvl;
-        this.blockTicks = new LevelTicks<>(this::isPositionTickingWithEntitiesLoaded,
-                level.getProfilerSupplier());
+        this.blockTicks = new LevelTicks<>(this::isPositionTickingWithEntitiesLoaded, level.getProfilerSupplier());
     }
 
     public static void blacklistBlockClass(Class<? extends Block> clazz) {
@@ -68,8 +67,7 @@ public class BlockSpoilTicker {
     }
 
     private ScheduledTick<Block> createTick(Block block, BlockPos pos, long delay, TickPriority priority) {
-        return new ScheduledTick<>(block, pos, level.getLevelData().getGameTime() + delay, priority,
-                level.nextSubTickCount());
+        return new ScheduledTick<>(block, pos, level.getGameTime() + delay, priority, level.nextSubTickCount());
     }
 
     @ApiStatus.Internal

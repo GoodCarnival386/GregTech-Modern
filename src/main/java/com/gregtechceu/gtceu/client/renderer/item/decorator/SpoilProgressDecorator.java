@@ -8,7 +8,6 @@ import com.gregtechceu.gtceu.client.renderer.item.ToolChargeBarRenderer;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.IItemDecorator;
 
@@ -40,14 +39,11 @@ public class SpoilProgressDecorator implements IItemDecorator {
 
     public static boolean renderSpoilProgressBar(GuiGraphics graphics, ItemStack stack, ISpoilableItem spoilable,
                                                  int xOffset, int yOffset, int extraOffset) {
-        var barLength = Mth.clamp((float) spoilable.getTicksUntilSpoiled() / spoilable.getSpoilTicks(), 0, 1);
+        if (spoilable.getCreationTick() == Long.MAX_VALUE) return false;
 
-        if (spoilable.getCreationTick() != Long.MAX_VALUE) {
-            int level = Math.round(barLength * 13.0f);
-            int color = 0xFFFFFFFF;
-            ToolChargeBarRenderer.render(graphics, level, xOffset, yOffset, extraOffset, true, color, color, false);
-            return true;
-        }
-        return false;
+        int level = Math.clamp(spoilable.getTicksUntilSpoiled() * 13 / spoilable.getSpoilTicks(), 0, 13);
+        int color = 0xFFFFFFFF;
+        ToolChargeBarRenderer.render(graphics, level, xOffset, yOffset, extraOffset, true, color, color, false);
+        return true;
     }
 }

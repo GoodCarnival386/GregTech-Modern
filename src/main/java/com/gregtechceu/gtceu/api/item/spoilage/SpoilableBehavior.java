@@ -35,7 +35,7 @@ public class SpoilableBehavior {
     private final Function<ItemStack, Component> spoilsIntoTooltip;
     private final List<ItemLike> attachedTo = new ArrayList<>();
 
-    public static Builder builder() {
+    static Builder builder() {
         return new Builder();
     }
 

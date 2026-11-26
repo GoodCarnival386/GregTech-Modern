@@ -39,8 +39,6 @@
         "client.bloom.QuadLighterMixin",
         "client.bloom.SectionCompilerMixin",
         "dev.client.KeyboardHandlerMixin",
-        "jei.FluidTankRendererMixin",
-        "jei.RecipesGuiAccessor"
     ],
     "mixins": [
         "BlockBehaviourAccessor",
@@ -77,10 +75,6 @@
         "WorldLoaderMixin",
         "dev.datagen.FixParallelKeyMappingRegistrationMixin",
         "dev.test.GameTestRegistryMixin",
-        "emi.EmiApiAccessor",
-        "emi.FillRecipePacketMixin",
-        "emi.FluidEmiStackMixin",
-        "jei.FluidHelperMixin",
         "mui.ModularUIEmiRecipeAccessor",
         "mui.ModularUIJeiRecipeAccessor",
         "registrate.AbstractRegistrateAccessor",

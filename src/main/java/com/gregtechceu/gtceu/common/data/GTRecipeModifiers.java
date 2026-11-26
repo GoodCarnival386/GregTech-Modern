@@ -243,8 +243,7 @@ public class GTRecipeModifiers {
      * @param recipe  recipe
      * @return A {@link ModifierFunction} for the given Pyrolyse Oven
      */
-    public static ModifierFunction pyrolyseOvenOverclock(MetaMachine machine,
-                                                         GTRecipe recipe) {
+    public static ModifierFunction pyrolyseOvenOverclock(MetaMachine machine, GTRecipe recipe) {
         if (!(machine instanceof CoilWorkableElectricMultiblockMachine coilMachine)) {
             return RecipeModifier.nullWrongType(CoilWorkableElectricMultiblockMachine.class, machine);
         }
@@ -278,8 +277,7 @@ public class GTRecipeModifiers {
      * @param recipe  recipe
      * @return A {@link ModifierFunction} for the given Multi Smelter
      */
-    public static ModifierFunction multiSmelterParallel(MetaMachine machine,
-                                                        GTRecipe recipe) {
+    public static ModifierFunction multiSmelterParallel(MetaMachine machine, GTRecipe recipe) {
         if (!(machine instanceof CoilWorkableElectricMultiblockMachine coilMachine)) {
             return RecipeModifier.nullWrongType(CoilWorkableElectricMultiblockMachine.class, machine);
         }
