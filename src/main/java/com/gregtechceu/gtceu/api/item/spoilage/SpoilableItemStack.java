@@ -30,7 +30,7 @@ import java.util.List;
  * @see SpoilableBehavior
  * @see SpoilableBehavior#attachTo(ItemLike)
  */
-public abstract class SpoilableItemStack implements ISpoilableItem, IAddInformation, IDurabilityBar {
+public abstract class SpoilableItemStack implements ISpoilableItem, IAddInformation {
 
     @Getter
     private final ItemStack stack;
@@ -131,11 +131,11 @@ public abstract class SpoilableItemStack implements ISpoilableItem, IAddInformat
 
         if (!stack.has(GTDataComponents.SPOILABLE_CREATION_TIME) && level != null) {
             setCreationTick(level.getGameTime() - getSpoilTicks());
-            stack.remove(GTDataComponents.SPOILABLE_CREATION_TIME);
         }
 
         if (freeze) {
             setFrozenRemainingTicks(getTicksUntilSpoiled());
+            stack.remove(GTDataComponents.SPOILABLE_CREATION_TIME);
         } else {
             setTicksUntilSpoiled(getFrozenRemainingTicks());
             stack.remove(GTDataComponents.FROZEN_SPOILABLE_REMAINING_TIME);
@@ -192,10 +192,5 @@ public abstract class SpoilableItemStack implements ISpoilableItem, IAddInformat
 
     protected Component getSpoilResultTooltip() {
         return getSpoilResult(SpoilContext.EMPTY, -1, false).getDisplayName();
-    }
-
-    @Override
-    public float getDurabilityForDisplay(ItemStack stack) {
-        return getCreationTick() == Long.MAX_VALUE ? 1 : Mth.clamp((float) getTicksUntilSpoiled() / getSpoilTicks(), 0, 1);
     }
 }
